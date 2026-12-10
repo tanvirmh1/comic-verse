@@ -24,21 +24,47 @@ var comics = [
 
         return pageList;
       })(),
+      
     },
   },
   {
-    id: "shadow-realm",
-    title: "Shadow Realm Chronicles",
-    chapter: 45,
-    rating: "4.7 (1.2k)",
+    id: "reborn-as-a-hatchling",
+    title: "Reborn As A Hatchling",
+    chapter: 2,
+    rating: "9.5 (1.2k)",
     status: "Ongoing",
     type: "Comic",
     genres: ["Action", "Fantasy", "Adventure"],
-    comments: 128,
-    cover: "images/shadow-realm/cover.webp",
+    comments: 18,
+    cover: "images/reborn-as-a-hatchling/cover.webp",
     description:
-      "A young fighter discovers a hidden power and enters a dangerous world of shadows.",
-    chapterPages: {},
+      "After 999 years of painful endurance, Imugi can't wait to finally become a dragon. But after his death with just one year until ascension, he wakes up to find himself reborn as a hatchling with stubby little legs and a squishable cheek to boot! Having never known kindness, he sets out into a world filled with magic and dragons, and with the love and help from those around him, gradually opens the door to his heart. To become a dragon, he will have to take baby steps... and make friends along the way.",
+    chapterPages: {
+      1: (function () {
+        var pageList = [];
+        var pageNumber;
+
+        for (pageNumber = 1; pageNumber <= 10; pageNumber++) {
+          pageList.push(
+            "images/reborn-as-a-hatchling/chapter-1/" + pageNumber + ".webp",
+          );
+        }
+
+        return pageList;
+      })(),
+      2: (function () {
+        var pageList = [];
+        var pageNumber;
+
+        for (pageNumber = 1; pageNumber <= 9; pageNumber++) {
+          pageList.push(
+            "images/reborn-as-a-hatchling/chapter-2/" + pageNumber + ".webp",
+          );
+        }
+
+        return pageList;
+      })(),
+    },
   },
   {
     id: "crimson-moon",
@@ -162,7 +188,7 @@ function findComic(id) {
 }
 
 function makeComicCard(comic) {
-  var card = '<a class="comic-card" href="series.html?id=' + comic.id + '">';
+  var card = '<a class="comic-card" href="series.php?id=' + comic.id + '">';
   card +=
     '<div class="comic-cover cover-art"><img src="' +
     comic.cover +
@@ -190,7 +216,7 @@ function showHomePage() {
   if (updatesGrid != null) {
     for (i = 0; i < 4; i++) {
       updateText +=
-        '<a class="update-card" href="series.html?id=' + comics[i].id + '">';
+        '<a class="update-card" href="series.php?id=' + comics[i].id + '">';
       updateText +=
         '<div class="update-cover cover-art"><img src="' +
         comics[i].cover +
@@ -226,7 +252,7 @@ function showDetailsPage() {
   getElement("readFirst").href = "reader.html?id=" + comic.id + "&chapter=1";
   getElement("continueReading").innerHTML = "Continue Ch. " + comic.chapter;
   getElement("continueReading").href =
-    "reader.html?id=" + comic.id + "&chapter=" + comic.chapter;
+    "reader.php?id=" + comic.id + "&chapter=" + comic.chapter;
 
   var genreText = "";
   var i;
@@ -264,7 +290,7 @@ function showChapters(comic, order) {
       chapterNumber = i + 1;
     }
     chapterText +=
-      '<a class="chapter-row" href="reader.html?id=' +
+      '<a class="chapter-row" href="reader.php?id=' +
       comic.id +
       "&chapter=" +
       chapterNumber +
@@ -292,7 +318,7 @@ function showReaderPage() {
   getElement("readerTitle").innerHTML = comic.title;
   getElement("readerChapter").innerHTML = "Chapter " + chapter;
   document.title = comic.title + " Chapter " + chapter + " - ComicVerse";
-  getElement("backToSeries").href = "series.html?id=" + comic.id;
+  getElement("backToSeries").href = "series.php?id=" + comic.id;
 
   if (pages == null) {
     pages = ["images/" + comic.id + "/chapter-" + chapter + "/page-1.webp"];
@@ -311,12 +337,12 @@ function showReaderPage() {
   if (previous < 1) {
     previousButton.style.visibility = "hidden";
   } else {
-    previousButton.href = "reader.html?id=" + comic.id + "&chapter=" + previous;
+    previousButton.href = "reader.php?id=" + comic.id + "&chapter=" + previous;
   }
   if (next > comic.chapter) {
     nextButton.style.visibility = "hidden";
   } else {
-    nextButton.href = "reader.html?id=" + comic.id + "&chapter=" + next;
+    nextButton.href = "reader.php?id=" + comic.id + "&chapter=" + next;
   }
 }
 
@@ -478,7 +504,7 @@ function setupSearch() {
     var i;
     for (i = 0; i < comics.length; i++) {
       if (comics[i].title.toLowerCase().indexOf(word) != -1) {
-        window.location.href = "series.html?id=" + comics[i].id;
+        window.location.href = "series.php?id=" + comics[i].id;
         return;
       }
     }
@@ -530,7 +556,7 @@ function showAccountArea() {
   var currentUser = localStorage.getItem("comicverseCurrentUser");
   if (currentUser == null) {
     area.innerHTML =
-      '<a class="login-link" href="login.html">Login</a><a class="register-link" href="register.html">Register</a>';
+      '<a class="login-link" href="login.php">Login</a><a class="register-link" href="register.php">Register</a>';
   } else {
     var firstLetter = currentUser.substring(0, 1).toUpperCase();
     area.innerHTML =
@@ -539,7 +565,7 @@ function showAccountArea() {
     getElement("accountAvatar").textContent = firstLetter;
     getElement("logoutButton").onclick = function () {
       localStorage.removeItem("comicverseCurrentUser");
-      window.location.href = "index.html";
+      window.location.href = "index.php";
     };
   }
 }
@@ -590,7 +616,7 @@ function setupRegistration() {
     users.push({ email: email, username: username, password: password });
     localStorage.setItem("comicverseUsers", JSON.stringify(users));
     localStorage.setItem("comicverseCurrentUser", username);
-    window.location.href = "index.html";
+    window.location.href = "index.php";
   };
 }
 
@@ -613,7 +639,7 @@ function setupLogin() {
     for (i = 0; i < users.length; i++) {
       if (users[i].email == email && users[i].password == password) {
         localStorage.setItem("comicverseCurrentUser", users[i].username);
-        window.location.href = "index.html";
+        window.location.href = "index.php";
         return;
       }
     }

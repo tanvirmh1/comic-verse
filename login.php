@@ -8,12 +8,12 @@
   </head>
   <body class="auth-page">
     <header class="site-header">
-      <a class="brand" href="index.html">ComicVerse</a>
+      <a class="brand" href="index.php">ComicVerse</a>
       <div class="header-actions" id="accountArea"></div>
     </header>
     <main class="auth-shell">
       <form class="auth-card" id="loginForm">
-        <a class="auth-back" href="index.html">← Back to Home</a>
+        <a class="auth-back" href="index.php">← Back to Home</a>
         <h1>Welcome Back</h1>
         <p class="auth-subtitle">Log in to continue reading on ComicVerse.</p>
         <label for="loginEmail">Email</label>
@@ -33,7 +33,7 @@
         <p class="auth-error" id="loginError"></p>
         <button class="primary-button auth-submit" type="submit">Login</button>
         <p class="auth-switch">
-          Don't have an account? <a href="register.html">Create one</a>
+          Don't have an account? <a href="register.php">Create one</a>
         </p>
       </form>
     </main>

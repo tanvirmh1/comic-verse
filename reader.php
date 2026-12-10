@@ -14,10 +14,10 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="index.html">ComicVerse</a>
+      <a class="brand" href="index.php">ComicVerse</a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a><a href="comics.html">Comics</a>
-        <a href="novels.html">Novels</a><a href="genres.html">Genres</a>
+        <a href="index.php">Home</a><a href="comics.php">Comics</a>
+        <a href="novels.php">Novels</a><a href="genres.php">Genres</a>
       </nav>
       <form class="search-form" id="searchForm" role="search">
         <input
@@ -38,7 +38,7 @@
     </header>
     <main class="page-shell reader-shell">
       <div class="reader-heading">
-        <a href="series.html" id="backToSeries">← Back to comic</a>
+        <a href="series.php" id="backToSeries">← Back to comic</a>
         <h1 id="readerTitle"></h1>
         <span id="readerChapter"></span>
       </div>

@@ -8,12 +8,12 @@
   </head>
   <body class="auth-page">
     <header class="site-header">
-      <a class="brand" href="index.html">ComicVerse</a>
+      <a class="brand" href="index.php">ComicVerse</a>
       <div class="header-actions" id="accountArea"></div>
     </header>
     <main class="auth-shell">
       <form class="auth-card" id="registerForm">
-        <a class="auth-back" href="index.html">← Back to Home</a>
+        <a class="auth-back" href="index.php">← Back to Home</a>
         <h1>Create Account</h1>
         <p class="auth-subtitle">
           Join ComicVerse and keep track of your reading.

@@ -18,11 +18,11 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="index.html">ComicVerse</a>
+      <a class="brand" href="index.php">ComicVerse</a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a class="active" href="index.html">Home</a
-        ><a href="comics.html">Comics</a> <a href="novels.html">Novels</a
-        ><a href="genres.html">Genres</a>
+        <a class="active" href="index.php">Home</a
+        ><a href="comics.html">Comics</a> <a href="novels.php">Novels</a
+        ><a href="genres.php">Genres</a>
       </nav>
       <form class="search-form" id="searchForm" role="search">
         <input
@@ -53,7 +53,7 @@
           <p class="muted">
             Action · Fantasy · Supernatural <span class="rating">★ 4.9</span>
           </p>
-          <a class="primary-button" href="series.html?id=eleceed">Read Now</a>
+          <a class="primary-button" href="series.php?id=eleceed">Read Now</a>
         </div>
       </section>
 
