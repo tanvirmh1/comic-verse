@@ -184,12 +184,13 @@ function rejectComic(id) {
 function deleteComic(id) {
     let answer = confirm("Do you want to delete this series permanently?");
     if (answer) {
-    comics = comics.filter(function (comic) {
-        return comic.id !== id;
-    });
-    alert("Series deleted successfully!");
-    displayAll();
-}
+        comics = comics.filter(function (comic) {
+            return comic.id !== id;
+        });
+        alert("Series deleted successfully!");
+        displayPending();
+        displayAll();
+    }
 }
 
 filterButtons.forEach(function (button) {

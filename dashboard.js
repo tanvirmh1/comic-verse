@@ -2,13 +2,18 @@ let users = [
     { id: 1, name: "Rafid Hossain Rafi", email: "rafi420@gmail.com", role: "reader", status: "active" },
     { id: 2, name: "Musfiqun Nobi Mahim", email: "mahim520@gmail.com", role: "reader", status: "active" },
     { id: 3, name: "Umbrella Corporation", email: "uc@gmail.com", role: "publisher", status: "active" },
-    { id: 4, name: "Shorline", email: "shoreline@gmail.com", role: "publisher", status: "pending" }
+    { id: 4, name: "Shorline", email: "shoreline@gmail.com", role: "publisher", status: "pending" },
+    { id: 5, name: "ufotable Inc", email: "info@ufotable.com", role: "publisher", status: "pending" },
+    { id: 6, name: "Tanvir Monzur", email: "tanvir@comicverse.com", role: "reader", status: "active" },
+    { id: 7, name: "MD Shadman", email: "shadman@comicverse.com", role: "reader", status: "suspended" }
 ];
 
 let comics = [
     { id: 1, title: "Shadow Realm Chronicles", status: "approved" },
     { id: 2, title: "Moonlit Sword Saga", status: "approved" },
-    { id: 3, title: "Iron Blossom", status: "pending" }
+    { id: 3, title: "Iron Blossom", status: "pending" },
+    { id: 4, title: "The Last Scribe", status: "rejected" },
+    { id: 5, title: "Neon Samurai", status: "approved" }
 ];
 
 let applications = [
@@ -18,7 +23,8 @@ let applications = [
 
 let reports = [
     { id: 1, type: "comment", author: "user_anon42", target: "Shadow Realm Ch.12", reason: "Spam / advertising", status: "pending" },
-    { id: 2, type: "content", author: "Sajid", target: "Neon Samurai Ch.5", reason: "Copyrighted artwork", status: "resolved" }
+    { id: 2, type: "comment", author: "dark_knight99", target: "Moonlit Sword Ch.30", reason: "Hate speech", status: "pending" },
+    { id: 3, type: "content", author: "Sajid", target: "Neon Samurai Ch.5", reason: "Copyrighted artwork", status: "resolved" }
 ];
 
 const statUsers = document.getElementById("stat-users");
@@ -46,7 +52,14 @@ function updateStats() {
         }
     });
 
-    statPending.textContent = pendingApps + pendingReports;
+    let pendingComics = 0;
+    comics.forEach(function (comic) {
+        if (comic.status === "pending") {
+            pendingComics = pendingComics + 1;
+        }
+    });
+
+    statPending.textContent = pendingApps + pendingComics;
     statReports.textContent = pendingReports;
 }
 
@@ -158,6 +171,13 @@ function approveApplication(id) {
     applications.forEach(function (app) {
         if (app.id === id) {
             app.status = "approved";
+
+            users.forEach(function (user) {
+                if (user.email === app.email) {
+                    user.role = "publisher";
+                    user.status = "active";
+                }
+            });
         }
     });
     alert("Application approved successfully!");
@@ -172,6 +192,13 @@ function rejectApplication(id) {
         applications.forEach(function (app) {
             if (app.id === id) {
                 app.status = "rejected";
+
+                users.forEach(function (user) {
+                    if (user.email === app.email) {
+                        user.role = "reader";
+                        user.status = "active";
+                    }
+                });
             }
         });
         alert("Application rejected.");

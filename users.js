@@ -243,9 +243,17 @@ function approveApplication(id) {
     applications.forEach(function (app) {
         if (app.id === id) {
             app.status = "approved";
+
+            users.forEach(function (user) {
+                if (user.email === app.email) {
+                    user.role = "publisher";
+                    user.status = "active";
+                }
+            });
         }
     });
     alert("Application approved successfully!");
+    displayUsers();
     displayApplications();
 }
 
@@ -255,9 +263,17 @@ function rejectApplication(id) {
         applications.forEach(function (app) {
             if (app.id === id) {
                 app.status = "rejected";
+
+                users.forEach(function (user) {
+                    if (user.email === app.email) {
+                        user.role = "reader";
+                        user.status = "active";
+                    }
+                });
             }
         });
         alert("Application rejected.");
+        displayUsers();
         displayApplications();
     }
 }
