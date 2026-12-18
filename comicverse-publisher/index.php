@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/config.php';
 
-// Strip base path from URI so routes look like "publisher/series"
+
 $uri  = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
 $base = trim(BASE_URL, '/');
 if ($base && strpos($uri, $base) === 0) {
