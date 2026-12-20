@@ -24,13 +24,12 @@ var comics = [
 
         return pageList;
       })(),
-      
     },
   },
   {
     id: "reborn-as-a-hatchling",
     title: "Reborn As A Hatchling",
-    chapter: 2,
+    chapter: 1,
     rating: "9.5 (1.2k)",
     status: "Ongoing",
     type: "Comic",
@@ -67,87 +66,114 @@ var comics = [
     },
   },
   {
-    id: "crimson-moon",
-    title: "Crimson Moon",
-    chapter: 40,
+    id: "Solo-Max-Level-Newbie",
+    title: "Solo Max-Level Newbie",
+    chapter: 1,
     rating: "4.8 (980)",
     status: "Ongoing",
     type: "Comic",
     genres: ["Fantasy", "Mystery"],
     comments: 86,
-    cover: "images/crimson-moon/cover.webp",
+    cover: "images/Solo-Max-Level-Newbie/cover.webp",
     description:
-      "A mysterious moon brings secrets, danger and unexpected discoveries.",
-    chapterPages: {},
+      "Jinhyuk, a gaming Nutuber, was the only person who saw the ending of the game [Tower of Trials]. However, when the game's popularity declined, it became difficult for him to continue making a living as a gaming Nutuber. Since he already saw the ending of the game, he was about to quit playing. But that day, [Tower of Trials] became reality, and Jinhyuk, who knew about every single thing in the game, took over everything faster than anyone possibly could!",
+    chapterPages: {
+      1: (function () {
+        var pageList = [];
+        var pageNumber;
+
+        for (pageNumber = 1; pageNumber <= 10; pageNumber++) {
+          pageList.push(
+            "images/Solo-Max-Level-Newbie/chapter-1/" + pageNumber + ".webp",
+          );
+        }
+
+        return pageList;
+      })(),
+    },
   },
   {
-    id: "last-guardian",
-    title: "The Last Guardian",
-    chapter: 46,
+    id: "Overgeared",
+    title: "Overgeared",
+    chapter: 1,
     rating: "4.6 (760)",
     status: "Ongoing",
     type: "Comic",
     genres: ["Action", "Adventure"],
     comments: 64,
-    cover: "images/last-guardian/cover.webp",
+    cover: "images/Overgeared/cover.webp",
     description:
-      "The last protector must defend a world on the edge of destruction.",
-    chapterPages: {},
+      "Shin Youngwoo (a.k.a. Greed), an unlucky man in life and a low-level player in the popular VR game “Satisfy,” finds a powerful item that earns him a rare legendary class title: “Pagma’s Successor.” He’s now a skilled blacksmith who can forge unique weapons and equip the game’s most powerful gear. Grid resolves to use his new abilities to achieve fame and fortune, but as his very existence begins to stir up trouble in Satisfy, he realizes that life as a legend may be more than he bargained fo",
+    chapterPages: {
+      1: (function () {
+        var pageList = [];
+        var pageNumber;
+
+        for (pageNumber = 1; pageNumber <= 10; pageNumber++) {
+          pageList.push("images/Overgeared/chapter-1/" + pageNumber + ".webp");
+        }
+
+        return pageList;
+      })(),
+    },
   },
   {
-    id: "neon-city",
-    title: "Neon City",
-    chapter: 49,
+    id: "Reincarnation of the Suicidal Battle God",
+    title: "Reincarnation of the Suicidal Battle God",
+    chapter: 1,
     rating: "4.5 (540)",
     status: "Ongoing",
     type: "Comic",
     genres: ["Sci-Fi", "Action"],
     comments: 42,
-    cover: "images/neon-city/cover.webp",
-    description: "In a futuristic city, one discovery changes everything.",
-    chapterPages: {},
+    cover: "images/Reincarnation of the Suicidal Battle God/cover.webp",
+    description:
+      "A time travel action fantasy of the strongest of mankind. “Even if the disgusting gods gave me this chance, an opportunity is still an opportunity. Since they want to end up dead, I will kill them.” The last survivor of mankind, Zephyr. The fight with the demons ended in defeat and the gods gave him a chance to go back 10 years in time. The demons who took everything away from humans and the gods who treated humans as beings for sight-seeing. This time, I will tear them to pieces.",
+    chapterPages: {
+      1: (function () {
+        var pageList = [];
+        var pageNumber;
+
+        for (pageNumber = 1; pageNumber <= 10; pageNumber++) {
+          pageList.push(
+            "images/Reincarnation of the Suicidal Battle God/chapter-1/" +
+              pageNumber +
+              ".webp",
+          );
+        }
+
+        return pageList;
+      })(),
+    },
   },
   {
-    id: "silent-oath",
-    title: "Silent Oath",
-    chapter: 52,
+    id: "Return of The Frozen Player",
+    title: "Return of The Frozen Player",
+    chapter: 1,
     rating: "4.9 (2k)",
     status: "Completed",
     type: "Novel",
     genres: ["Romance", "Drama"],
     comments: 210,
-    cover: "images/silent-oath/cover.webp",
+    cover: "images/Return of The Frozen Player/cover.webp",
     description:
-      "A quiet promise connects two lives through difficult choices.",
-    chapterPages: {},
-  },
-  {
-    id: "dragon-path",
-    title: "Dragon's Path",
-    chapter: 55,
-    rating: "4.7 (870)",
-    status: "Ongoing",
-    type: "Comic",
-    genres: ["Fantasy", "Adventure"],
-    comments: 73,
-    cover: "images/dragon-path/cover.webp",
-    description:
-      "A young adventurer follows an ancient path linked to dragons.",
-    chapterPages: {},
-  },
-  {
-    id: "starfall",
-    title: "Starfall Academy",
-    chapter: 58,
-    rating: "4.4 (620)",
-    status: "Ongoing",
-    type: "Comic",
-    genres: ["Fantasy", "School"],
-    comments: 51,
-    cover: "images/starfall/cover.webp",
-    description:
-      "Students at an unusual academy uncover the secrets of their abilities.",
-    chapterPages: {},
+      "When Seo Junho and his companions sacrificed themselves to defeat the frost queen, they thought they were restoring peace to Earth. But after 25 years of being frozen solid, Junho thaws out only to find that nine more floors appeared in his absence, only one of which has been cleared! As the only one who holds the key to clearing the next floor and defrosting his friends, Junho must step up once again. But has this hero been in hibernation too long to take on the world's fearsome new foes?",
+    chapterPages: {
+      1: (function () {
+        var pageList = [];
+        var pageNumber;
+
+        for (pageNumber = 1; pageNumber <= 10; pageNumber++) {
+          pageList.push(
+            "images/Return of The Frozen Player/chapter-1/" +
+              pageNumber +
+              ".webp",
+          );
+        }
+
+        return pageList;
+      })(),
+    },
   },
 ];
 
@@ -249,7 +275,7 @@ function showDetailsPage() {
   getElement("detailCover").innerHTML =
     '<img src="' + comic.cover + '" alt="">';
 
-  getElement("readFirst").href = "reader.html?id=" + comic.id + "&chapter=1";
+  getElement("readFirst").href = "reader.php?id=" + comic.id + "&chapter=1";
   getElement("continueReading").innerHTML = "Continue Ch. " + comic.chapter;
   getElement("continueReading").href =
     "reader.php?id=" + comic.id + "&chapter=" + comic.chapter;
@@ -367,6 +393,13 @@ function showCollectionPage() {
   var selectedGenre = "all";
   var list = [];
   var i;
+  var sortSelect = getElement("collectionSort");
+
+  // Keep the homepage "Latest Updates > View all" link working.
+  var query = window.location.search;
+  if (sortSelect != null && query.indexOf("sort=latest") != -1) {
+    sortSelect.value = "latest";
+  }
 
   for (i = 0; i < comics.length; i++) {
     if (pageType == "novels" && comics[i].type == "Novel") {
@@ -378,21 +411,35 @@ function showCollectionPage() {
   }
 
   drawCollection(list, selectedGenre);
-  getElement("collectionFilters").onclick = function (event) {
-    if (event.target.getAttribute("data-filter") != null) {
-      selectedGenre = event.target.getAttribute("data-filter");
-      var buttons = this.getElementsByTagName("button");
-      var j;
-      for (j = 0; j < buttons.length; j++) {
-        buttons[j].className = "filter-chip";
+
+  var filterArea = getElement("collectionFilters");
+  if (filterArea != null) {
+    filterArea.onclick = function (event) {
+      var target = event.target;
+      while (target && target != this && !target.getAttribute("data-filter")) {
+        target = target.parentNode;
       }
-      event.target.className = "filter-chip active";
+
+      if (target && target != this && target.getAttribute("data-filter") != null) {
+        selectedGenre = target.getAttribute("data-filter");
+        var buttons = this.getElementsByTagName("button");
+        var j;
+
+        for (j = 0; j < buttons.length; j++) {
+          buttons[j].className = "filter-chip";
+        }
+
+        target.className = "filter-chip active";
+        drawCollection(list, selectedGenre);
+      }
+    };
+  }
+
+  if (sortSelect != null) {
+    sortSelect.onchange = function () {
       drawCollection(list, selectedGenre);
-    }
-  };
-  getElement("collectionSort").onchange = function () {
-    drawCollection(list, selectedGenre);
-  };
+    };
+  }
 }
 
 function drawCollection(list, genre) {
@@ -400,29 +447,53 @@ function drawCollection(list, genre) {
   var count = getElement("collectionCount");
   var text = "";
   var total = 0;
+  var filtered = [];
   var i;
   var j;
 
   for (i = 0; i < list.length; i++) {
     var showThis = false;
+
     if (genre == "all") {
       showThis = true;
     } else {
       for (j = 0; j < list[i].genres.length; j++) {
         if (list[i].genres[j] == genre) {
           showThis = true;
+          break;
         }
       }
     }
+
     if (showThis) {
-      total++;
-      text += makeComicCard(list[i]);
+      filtered.push(list[i]);
     }
   }
+
+  var sortSelect = getElement("collectionSort");
+  var sortMode = sortSelect ? sortSelect.value : "popular";
+
+  if (sortMode == "title") {
+    filtered.sort(function (a, b) {
+      return a.title.localeCompare(b.title);
+    });
+  } else if (sortMode == "popular") {
+    filtered.sort(function (a, b) {
+      return parseFloat(b.rating) - parseFloat(a.rating);
+    });
+  }
+  // "latest" keeps the catalogue's existing newest-first order.
+
+  for (i = 0; i < filtered.length; i++) {
+    total++;
+    text += makeComicCard(filtered[i]);
+  }
+
   if (total == 0) {
     text =
       '<div class="empty-state">No titles found in this category yet.</div>';
   }
+
   grid.innerHTML = text;
   count.innerHTML = total + " titles found";
 }

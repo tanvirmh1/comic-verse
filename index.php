@@ -21,7 +21,7 @@
       <a class="brand" href="index.php">ComicVerse</a>
       <nav class="main-nav" aria-label="Main navigation">
         <a class="active" href="index.php">Home</a
-        ><a href="comics.html">Comics</a> <a href="novels.php">Novels</a
+        ><a href="comics.php">Comics</a> <a href="novels.php">Novels</a
         ><a href="genres.php">Genres</a>
       </nav>
       <form class="search-form" id="searchForm" role="search">
