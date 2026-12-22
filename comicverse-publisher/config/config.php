@@ -6,7 +6,7 @@ define('APP_NAME', 'ComicVerse');
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'comicverse');
 define('DB_USER', 'root');
-define('DB_PASS', 'admin123');
+define('DB_PASS', '');
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
