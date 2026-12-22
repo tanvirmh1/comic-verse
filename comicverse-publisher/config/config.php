@@ -1,29 +1,26 @@
 <?php
-// config.php — Database connection + helpers (mysqli style, like your sample)
+// config/config.php
+define('BASE_URL', '/comicverse-publisher/');
+define('APP_NAME', 'ComicVerse');
 
-$conn = new mysqli("localhost", "root", "", "comicverse");
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'comicverse');
+define('DB_USER', 'root');
+define('DB_PASS', 'admin123');
 
-// Session bootstrap
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Base URL used by all links in views
-define('BASE_URL', '/comicverse-publisher/');
-define('APP_NAME', 'ComicVerse');
-
-// ---------- Helpers ----------
-function e($str) {
-    return htmlspecialchars($str ?? '', ENT_QUOTES, 'UTF-8');
-}
-
 function redirect($path) {
-    header("Location: " . BASE_URL . $path);
+    header("Location: " . BASE_URL . ltrim($path, '/'));
     exit;
 }
+
+function is_logged_in() {
+    return isset($_SESSION['user_id']);
+}
+
 
 function current_user() {
     return [
@@ -33,15 +30,15 @@ function current_user() {
     ];
 }
 
-function is_logged_in() {
-    return isset($_SESSION['user_id']);
+function require_login() {
+    if (!is_logged_in()) redirect('login');
 }
 
 function require_role($role) {
-    if (!is_logged_in()) {
-        redirect('login');
-    }
-    if ($_SESSION['user_role'] !== $role) {
-        redirect('login');
-    }
+    require_login();
+    if (($_SESSION['user_role'] ?? '') !== $role) redirect('login');
+}
+
+function e($str) {
+    return htmlspecialchars($str ?? '', ENT_QUOTES, 'UTF-8');
 }
