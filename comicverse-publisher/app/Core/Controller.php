@@ -1,12 +1,9 @@
 <?php
-// app/Core/Controller.php
 abstract class Controller {
     protected function view($viewPath, $data = []) {
         extract($data);
         $viewFile = __DIR__ . '/../Views/' . $viewPath . '.php';
-        if (!file_exists($viewFile)) {
-            die("View not found: {$viewPath}");
-        }
+        if (!file_exists($viewFile)) die("View not found: {$viewPath}");
         require $viewFile;
     }
 

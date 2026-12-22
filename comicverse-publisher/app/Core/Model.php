@@ -1,5 +1,4 @@
 <?php
-// app/Core/Model.php
 abstract class Model {
     protected $db;
     protected $table;

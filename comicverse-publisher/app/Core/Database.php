@@ -1,5 +1,4 @@
 <?php
-// app/Core/Database.php
 class Database {
     private static $instance = null;
     private $pdo;
@@ -18,15 +17,10 @@ class Database {
     }
 
     public static function getInstance() {
-        if (self::$instance === null) {
-            self::$instance = new self();
-        }
-        return self::$instance;
+        return self::$instance ??= new self();
     }
 
-    public function pdo() {
-        return $this->pdo;
-    }
+    public function pdo() { return $this->pdo; }
 
     public function query($sql, $params = []) {
         $stmt = $this->pdo->prepare($sql);
