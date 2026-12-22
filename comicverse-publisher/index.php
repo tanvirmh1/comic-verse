@@ -1,65 +1,34 @@
 <?php
-require_once __DIR__ . '/config.php';
+require __DIR__ . '/config/config.php';
 
+spl_autoload_register(function ($class) {
+    foreach (['Core', 'Models', 'Controllers'] as $folder) {
+        $file = __DIR__ . "/app/$folder/$class.php";
+        if (file_exists($file)) { require $file; return; }
+    }
+});
 
-$uri  = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
-$base = trim(BASE_URL, '/');
-if ($base && strpos($uri, $base) === 0) {
-    $uri = trim(substr($uri, strlen($base)), '/');
-}
-if ($uri === '') $uri = 'login';
+$router = new Router();
 
-$method = $_SERVER['REQUEST_METHOD'];
-$route  = "$method $uri";
+$router->get('login',    ['AuthController', 'showLogin']);
+$router->post('login',   ['AuthController', 'login']);
+$router->get('register', ['AuthController', 'showRegister']);
+$router->post('register',['AuthController', 'register']);
+$router->get('logout',   ['AuthController', 'logout']);
 
-switch ($route) {
+$router->get('publisher/dashboard',        ['DashboardController', 'index']);
+$router->get('publisher/series',           ['SeriesController',    'index']);
+$router->post('publisher/series/store',    ['SeriesController',    'store']);
+$router->post('publisher/series/update',   ['SeriesController',    'update']);
+$router->post('publisher/series/delete',   ['SeriesController',    'destroy']);
+$router->get('publisher/chapters',         ['ChapterController',   'index']);
+$router->post('publisher/chapters/delete', ['ChapterController',   'destroy']);
+$router->get('publisher/upload',           ['UploadController',    'index']);
+$router->post('publisher/upload/store',    ['UploadController',    'store']);
+$router->get('publisher/analytics',        ['AnalyticsController', 'index']);
+$router->get('publisher/comments',         ['CommentController',   'index']);
+$router->post('publisher/comments/reply',  ['CommentController',   'reply']);
+$router->get('admin',  ['AuthController', 'adminHome']);
+$router->get('client', ['AuthController', 'clientHome']);
 
-    // ---- Auth ----
-    case 'GET login':
-        require 'app/Controllers/AuthController.php';
-        (new AuthController)->showLogin();
-        break;
-
-    case 'POST login':
-        require 'app/Controllers/AuthController.php';
-        (new AuthController)->login();
-        break;
-
-    case 'GET logout':
-        require 'app/Controllers/AuthController.php';
-        (new AuthController)->logout();
-        break;
-
-    // ---- Dashboard ----
-    case 'GET publisher/dashboard':
-        require 'app/Controllers/DashboardController.php';
-        (new DashboardController)->index();
-        break;
-
-    // ---- Series ----
-    case 'GET publisher/series':
-        require 'app/Controllers/SeriesController.php';
-        (new SeriesController)->index();
-        break;
-
-    case 'POST publisher/series/store':
-        require 'app/Controllers/SeriesController.php';
-        (new SeriesController)->store();
-        break;
-
-    case 'POST publisher/series/update':
-        require 'app/Controllers/SeriesController.php';
-        (new SeriesController)->update();
-        break;
-
-    case 'POST publisher/series/delete':
-        require 'app/Controllers/SeriesController.php';
-        (new SeriesController)->destroy();
-        break;
-
-    // ---- Fallback ----
-    default:
-        http_response_code(404);
-        echo "<h2 style='color:#fff;background:#12101c;padding:40px;font-family:sans-serif'>404 — Page not found</h2>";
-        break;
-}
+$router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
