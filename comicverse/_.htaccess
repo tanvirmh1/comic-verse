@@ -1,0 +1,7 @@
+Options -Indexes
+
+RedirectMatch 403 /(app|database)(/|$)
+
+<FilesMatch "^config\.php$">
+    Require all denied
+</FilesMatch>
