@@ -34,3 +34,9 @@ Login:
 - Logout clears the session.
 
 JavaScript remains responsible for the existing ComicVerse browsing interactions such as search, sorting, filtering and reader navigation.
+
+AJAX and JSON:
+- check_email.php: live duplicate-email check on the register page.
+- bookmark.php: saves or removes a bookmark for the logged-in user.
+- Import database.sql again to create the bookmarks table.
+- search.php: drop-down suggestions in the search bar (uses the comics table).

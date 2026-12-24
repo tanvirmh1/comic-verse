@@ -29,7 +29,7 @@ var comics = [
   {
     id: "reborn-as-a-hatchling",
     title: "Reborn As A Hatchling",
-    chapter: 1,
+    chapter: 2,
     rating: "9.5 (1.2k)",
     status: "Ongoing",
     type: "Comic",
@@ -186,7 +186,8 @@ function getComicId() {
   var i;
   for (i = 0; i < parts.length; i++) {
     if (parts[i].indexOf("id=") == 0) {
-      return parts[i].substring(3);
+      // Turns %20 back into a space.
+      return decodeURIComponent(parts[i].substring(3));
     }
   }
   return "eleceed";
@@ -292,14 +293,75 @@ function showDetailsPage() {
     showChapters(comic, this.value);
   };
 
-  getElement("bookmarkButton").onclick = function () {
-    if (this.innerHTML == "♥ Bookmark") {
-      this.innerHTML = "♥ Bookmarked";
-      showMessage("Added to bookmarks");
-    } else {
-      this.innerHTML = "♥ Bookmark";
-      showMessage("Removed from bookmarks");
+  setupBookmark(comic);
+}
+
+// AJAX: send a request to PHP without reloading the page.
+// If data is given it is sent as JSON with POST, otherwise GET is used.
+function sendAjax(url, data, onSuccess) {
+  var xhr = new XMLHttpRequest();
+  xhr.open(data == null ? "GET" : "POST", url, true);
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState == 4 && xhr.status == 200) {
+      onSuccess(JSON.parse(xhr.responseText));
     }
+  };
+
+  if (data == null) {
+    xhr.send();
+  } else {
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.send(JSON.stringify(data));
+  }
+}
+
+function setupBookmark(comic) {
+  var button = getElement("bookmarkButton");
+
+  function showState(bookmarked) {
+    button.innerHTML = bookmarked ? "♥ Bookmarked" : "♥ Bookmark";
+  }
+
+  // When the page opens, ask PHP whether this comic is already saved.
+  sendAjax(
+    "bookmark.php?comicId=" + encodeURIComponent(comic.id),
+    null,
+    function (reply) {
+      showState(reply.bookmarked);
+    },
+  );
+
+  button.onclick = function () {
+    sendAjax("bookmark.php", { comicId: comic.id }, function (reply) {
+      if (!reply.loggedIn) {
+        showMessage("Please log in to bookmark");
+        return;
+      }
+      showState(reply.bookmarked);
+      showMessage(
+        reply.bookmarked ? "Added to bookmarks" : "Removed from bookmarks",
+      );
+    });
+  };
+}
+
+// On the register page, check the email as soon as the user leaves the box.
+function setupEmailCheck() {
+  var input = getElement("registerEmail");
+  if (input == null) {
+    return;
+  }
+  input.onblur = function () {
+    var errorBox = input.nextElementSibling;
+    sendAjax(
+      "check_email.php?email=" + encodeURIComponent(input.value),
+      null,
+      function (reply) {
+        errorBox.textContent = reply.exists
+          ? "An account with this email already exists."
+          : "";
+      },
+    );
   };
 }
 
@@ -566,11 +628,61 @@ function showGenresPage() {
   };
 }
 
+// Drop-down list of matching titles while the user types (AJAX + JSON).
+function setupSuggestions(form) {
+  var input = getElement("searchInput");
+  var list = document.createElement("div");
+  list.className = "search-suggestions";
+  list.hidden = true;
+  form.appendChild(list);
+  input.setAttribute("autocomplete", "off");
+
+  input.oninput = function () {
+    var word = input.value.trim();
+    list.hidden = true;
+    if (word == "") {
+      return;
+    }
+
+    sendAjax(
+      "search.php?word=" + encodeURIComponent(word),
+      null,
+      function (results) {
+        // Ignore an old reply if the user has typed something else since.
+        if (word != input.value.trim()) {
+          return;
+        }
+
+        list.innerHTML = "";
+        var i;
+        for (i = 0; i < results.length; i++) {
+          var link = document.createElement("a");
+          link.href = "series.php?id=" + encodeURIComponent(results[i].id);
+          link.textContent = results[i].title;
+          list.appendChild(link);
+        }
+        if (results.length == 0) {
+          list.textContent = "No matching series found";
+        }
+        list.hidden = false;
+      },
+    );
+  };
+
+  // Close the list when the user clicks somewhere else.
+  document.addEventListener("click", function (event) {
+    if (!form.contains(event.target)) {
+      list.hidden = true;
+    }
+  });
+}
+
 function setupSearch() {
   var form = getElement("searchForm");
   if (form == null) {
     return;
   }
+  setupSuggestions(form);
   form.onsubmit = function (event) {
     event.preventDefault();
     var word = getElement("searchInput").value.toLowerCase();
@@ -607,4 +719,5 @@ window.onload = function () {
   showGenresPage();
   setupSearch();
   setupMenu();
+  setupEmailCheck();
 };

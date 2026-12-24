@@ -773,3 +773,33 @@ p {
   font-size: 11px;
   cursor: pointer;
 }
+
+/* Search drop-down list */
+.search-form {
+  position: relative;
+}
+.search-suggestions {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 260px;
+  margin-top: 6px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12px;
+  z-index: 100;
+}
+.search-suggestions[hidden] {
+  display: none;
+}
+.search-suggestions a {
+  display: block;
+  padding: 8px;
+  border-radius: 6px;
+}
+.search-suggestions a:hover {
+  background: var(--panel-3);
+}
