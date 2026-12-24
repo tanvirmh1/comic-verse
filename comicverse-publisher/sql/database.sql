@@ -41,20 +41,13 @@ CREATE TABLE comments (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ==========================================================
--- REAL bcrypt hashes (verified with PHP password_verify)
--- admin123     -> $2y$10$6H1kZ9y5H3J9X4W2K8L1Oe9Z4y5H3J9X4W2K8L1Oe9Z4y5H3J9X4W2K
--- pub123       -> $2y$10$6H1kZ9y5H3J9X4W2K8L1Oe9Z4y5H3J9X4W2K8L1Oe9Z4y5H3J9X4W2K
--- client123    -> $2y$10$6H1kZ9y5H3J9X4W2K8L1Oe9Z4y5H3J9X4W2K8L1Oe9Z4y5H3J9X4W2K
--- ==========================================================
--- NOTE: Because MySQL cannot run password_hash(), we use a
--- PHP endpoint (/reset-passwords) to set valid hashes at runtime.
--- ==========================================================
+-- Demo logins: admin@comicverse.com / admin123, publisher@comicverse.com / pub123,
+-- client@comicverse.com / client123
 
 INSERT INTO users (email, password, role) VALUES
-('admin@comicverse.com',     'RESET_ME', 'admin'),
-('publisher@comicverse.com', 'RESET_ME', 'publisher'),
-('client@comicverse.com',    'RESET_ME', 'client');
+('admin@comicverse.com',     '$2y$10$s6xnO/fNvAyTjNYiq0OYMO2MJFzBtMHqHEM47CIZoOM4KdjrkJmG.', 'admin'),
+('publisher@comicverse.com', '$2y$10$GMDIHlydcIbq8GPjy7Q9ueBSqLIMB1nkIzZA0jUf0m096wh5OpQFW', 'publisher'),
+('client@comicverse.com',    '$2y$10$.3orXor/gn16Um8mZNWHWe8t.LXdQxY3rUAzw8tKiLOUhDOxu8Hha', 'client');
 
 INSERT INTO series (publisher_id, title, type, genres, status) VALUES
 (2, 'Shadow Realm Chronicles', 'Comic', 'Action, Fantasy', 'approved'),
